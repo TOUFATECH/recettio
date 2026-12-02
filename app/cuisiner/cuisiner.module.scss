@@ -1,0 +1,211 @@
+// Styles de la page « Que cuisiner avec mon frigo ? » : onglets, boutons photo, aperçus, puces et filtres.
+@use "../../styles/mixins" as *;
+
+.entete {
+  margin-bottom: espace(4);
+  h1 { margin-bottom: espace(2); }
+}
+
+.chapo {
+  max-width: 46rem;
+  font-size: 1.05rem;
+  color: couleur(texte-doux);
+}
+
+.formulaire {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  max-width: 52rem;
+}
+
+.sousTitre {
+  font-size: 1.2rem;
+  margin: 0 0 espace(2);
+  padding: 0;
+}
+
+// --- Onglets ----------------------------------------------------------------
+.onglets {
+  @include flex(row, $gap: espace(2), $wrap: nowrap);
+  padding: espace(1);
+  border-radius: 999px;
+  background: couleur(surface);
+  border: 1px solid couleur(separateur);
+  overflow-x: auto;
+}
+
+.onglet {
+  @include flex(row, $align: center, $justify: center, $gap: espace(2), $wrap: nowrap);
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 0 espace(3);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: couleur(texte);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  cursor: pointer;
+  svg { width: 1.2rem; height: 1.2rem; flex: none; }
+  &:hover { background: couleur(fond); }
+  &[aria-selected="true"] { background: couleur(nuit); color: couleur(nuit-texte); }
+  &:focus-visible { outline: 3px solid couleur(focus); outline-offset: 2px; }
+
+  @include ecran(tablette) { font-size: 1rem; padding: 0 espace(4); }
+}
+
+.panneau {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  padding: espace(4);
+  > p { margin: 0; }
+  @include ecran(tablette) { padding: espace(6); }
+}
+
+// --- Photo ------------------------------------------------------------------
+.photo { @include flex(column, $gap: espace(3), $wrap: nowrap); }
+
+.boutonsPhoto {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  @include ecran(tablette) { flex-direction: row; > * { flex: 1 1 0; } }
+}
+
+// Étiquette stylée en gros bouton ; le champ fichier caché reçoit le focus clavier.
+.boutonFichier {
+  min-height: 64px;
+  font-size: 1.1rem;
+  &:focus-within { outline: 3px solid couleur(focus); outline-offset: 3px; }
+}
+
+.inactif { opacity: 0.55; cursor: not-allowed; }
+
+.discret {
+  @include flex(row, $align: center, $gap: espace(2));
+  margin: 0;
+  font-size: 0.9rem;
+  svg { flex: none; }
+}
+
+.apercus {
+  @include flex(row, $gap: espace(3));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.apercu {
+  position: relative;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  border-radius: var(--rayon-petit);
+  overflow: hidden;
+  background: couleur(separateur);
+  img { object-fit: cover; }
+  button {
+    position: absolute;
+    top: espace(1);
+    right: espace(1);
+  }
+}
+
+.etat {
+  @include flex(column, $align: flex-start, $gap: espace(2), $wrap: nowrap);
+  p { margin: 0; }
+}
+
+.chargement {
+  @include flex(row, $align: center, $gap: espace(3));
+  font-weight: 700;
+}
+
+// Indicateur de chargement ; immobile si le visiteur préfère moins d'animations.
+.rond {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 3px solid couleur(separateur);
+  border-top-color: couleur(corail);
+  animation: tourner 0.9s linear infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes tourner { to { transform: rotate(360deg); } }
+
+// --- Liste de produits -------------------------------------------------------
+.produits {
+  @include flex(column, $gap: espace(2), $wrap: nowrap);
+  p { margin: 0; }
+}
+
+// Puce reconnue avec doute : bordure pointillée et couleurs « attention ».
+.aConfirmer {
+  border-style: dashed;
+  border-color: couleur(attention-texte);
+  background: couleur(attention-fond);
+  color: couleur(attention-texte);
+}
+
+.mention {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.saisie { width: 100%; }
+
+.saisieLigne {
+  @include flex(row, $align: stretch, $gap: espace(2), $wrap: nowrap);
+  input { flex: 1 1 auto; min-width: 0; }
+  button { flex: none; min-height: 48px; }
+}
+
+.grandChamp textarea {
+  min-height: 7rem;
+  font-size: 1.15rem;
+}
+
+.stock {
+  @include flex(column, $align: flex-start, $gap: espace(2), $wrap: nowrap);
+  p { margin: 0; }
+}
+
+// --- Envie et filtres ---------------------------------------------------------
+.options {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  padding: espace(4);
+  @include ecran(tablette) { padding: espace(6); }
+}
+
+.filtres {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.groupe {
+  @include flex(column, $gap: espace(2), $wrap: nowrap);
+}
+
+.etiquette {
+  margin: 0;
+  font-weight: 700;
+}
+
+.selecteurs {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  @include ecran(tablette) { flex-direction: row; > * { flex: 1 1 0; } }
+}
+
+// Bouton principal toujours visible au-dessus de la barre d'onglets sur mobile.
+.envoi {
+  @include flex(column, $gap: espace(2), $wrap: nowrap);
+  position: sticky;
+  bottom: calc(var(--hauteur-barre-onglets) + env(safe-area-inset-bottom) + #{espace(3)});
+  z-index: 2;
+  p { margin: 0; }
+  button { min-height: 56px; font-size: 1.1rem; box-shadow: var(--ombre); }
+  @include ecran(ordinateur) { position: static; }
+}
