@@ -42,6 +42,10 @@ function nettoyer(maintenant: number): void {
  * La première adresse de x-forwarded-for est celle du visiteur ; « inconnue » regroupe les cas sans en-tête.
  */
 export function adresseIp(entetes: Headers): string {
+  // Le site n'est joignable que par le tunnel Cloudflare : « cf-connecting-ip » y est posé par Cloudflare
+  // et ne peut pas être imité par le visiteur, contrairement au premier élément de x-forwarded-for.
+  const cloudflare = entetes.get("cf-connecting-ip")?.trim();
+  if (cloudflare) return cloudflare.slice(0, 64);
   const transmise = entetes.get("x-forwarded-for")?.split(",")[0]?.trim();
   const reelle = entetes.get("x-real-ip")?.trim();
   return (transmise || reelle || "inconnue").slice(0, 64);
