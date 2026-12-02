@@ -20,6 +20,9 @@ echo "COMMIT $(git log -1 --format='%h %s')"
 umask 077
 if [ -n "$ANTHROPIC_API_KEY" ]; then printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY" > /opt/recettio/ia.env; fi
 
+# Appels du serveur vers Supabase par le réseau Docker interne (sans passer par Cloudflare)
+grep -q '^SUPABASE_URL_INTERNE=' /opt/recettio/site.env || echo 'SUPABASE_URL_INTERNE=http://rc-sb-envoy:8000' >> /opt/recettio/site.env
+
 for f in supabase/migrations/*.sql; do
   echo "SQL $f"
   docker exec -i rc-sb-db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -X -q < "$f" 2>&1 | grep -v -e NOTICE -e '^$' | tail -3

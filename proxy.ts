@@ -4,6 +4,7 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { fetchServeur } from "./lib/supabase/config";
 
 /** Pages qui demandent d'être connecté : sinon, renvoi vers /connexion puis retour à la page demandée. */
 const RESERVEES = ["/stock", "/courses", "/commandes", "/favoris", "/mes-recettes", "/compte", "/recettes/nouvelle"];
@@ -16,6 +17,7 @@ export async function proxy(requete: NextRequest) {
   if (!url || !cle) return reponse; // site mal configuré : les pages afficheront l'erreur explicite
 
   const supabase = createServerClient(url, cle, {
+    global: { fetch: fetchServeur }, // réseau interne du VPS
     cookies: {
       getAll: () => requete.cookies.getAll(),
       setAll: (liste) => {

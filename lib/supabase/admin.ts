@@ -4,6 +4,7 @@
  */
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { fetchServeur } from "./config";
 
 /** Résultat de la suppression : faite, impossible faute de configuration, ou échec. */
 export type ResultatSuppression = "supprime" | "indisponible" | "echec";
@@ -20,7 +21,7 @@ function clientAdmin(): SupabaseClient | null {
   const cle = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !cle) return null;
   // Pas de session persistée ni de rafraîchissement : client éphémère, le temps d'une requête.
-  return createClient(url, cle, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  return createClient(url, cle, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: fetchServeur } });
 }
 
 /** Vrai si la suppression de compte est configurée (sinon : « Suppression momentanément indisponible »). */

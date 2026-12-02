@@ -5,13 +5,14 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { configSupabase } from "./config";
+import { configSupabase, fetchServeur } from "./config";
 
 /** Crée un client Supabase lié aux cookies de la requête en cours. */
 export async function clientServeur() {
   const magasin = await cookies();
   const { url, cle } = configSupabase();
   return createServerClient(url, cle, {
+    global: { fetch: fetchServeur }, // réseau interne du VPS
     cookies: {
       getAll: () => magasin.getAll(),
       setAll: (liste) => {
