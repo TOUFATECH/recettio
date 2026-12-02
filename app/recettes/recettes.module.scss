@@ -1,0 +1,54 @@
+// Styles du catalogue de recettes : en-tête, formulaire de filtres, grille de résultats et pagination.
+@use "../../styles/mixins" as *;
+
+.entete {
+  @include flex(column, $align: flex-start, $gap: espace(4));
+  margin-bottom: espace(6);
+  @include ecran(tablette) { flex-direction: row; align-items: flex-end; justify-content: space-between; flex-wrap: nowrap; }
+  h1 { margin-bottom: espace(2); }
+}
+
+.intro { max-width: 46rem; margin: 0; color: couleur(texte-doux); }
+
+// Filtres : une colonne sur mobile, plusieurs champs par ligne ensuite
+.filtres {
+  @include flex(column, $gap: espace(4));
+  padding: espace(4);
+  margin-bottom: espace(6);
+  @include ecran(tablette) {
+    flex-direction: row;
+    padding: espace(6);
+    > .champ { flex: 1 1 12rem; }
+    > .recherche { flex-basis: 100%; }
+  }
+}
+
+.regimes {
+  flex: 1 1 100%;
+  margin: 0; padding: 0; border: 0; min-width: 0;
+  legend { font-weight: 700; margin-bottom: espace(2); padding: 0; }
+}
+
+// Puce qui contient une vraie case à cocher : la case reste visible et utilisable au clavier
+.puceCase {
+  input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--couleur-accent); }
+  &:has(input:checked) { background: couleur(accent); color: couleur(accent-texte); border-color: transparent; }
+  &:has(input:focus-visible) { outline: 3px solid couleur(focus); outline-offset: 2px; }
+}
+
+.boutons { @include flex(row, $align: center, $gap: espace(3)); flex: 1 1 100%; }
+
+.resultats {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  :global(.vide) svg { margin-inline: auto; }
+}
+
+.grille {
+  list-style: none; margin: 0; padding: 0;
+  > li { display: flex; > * { flex: 1 1 auto; } }
+}
+
+.pagination {
+  @include flex(row, $align: center, $justify: space-between, $wrap: nowrap);
+  margin-top: espace(4);
+}

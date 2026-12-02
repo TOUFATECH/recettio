@@ -1,0 +1,17 @@
+// Styles des petits composants de la fiche recette : boutons J'aime / Favori et confirmation de suppression.
+@use "../../styles/mixins" as *;
+
+.reactions {
+  @include flex(row, $align: center, $gap: espace(2), $wrap: nowrap);
+}
+
+.compteur { font-weight: 800; min-width: 1.5rem; }
+
+.confirmation {
+  @include flex(column, $gap: espace(2), $wrap: nowrap);
+  padding: espace(4);
+  border-radius: var(--rayon-petit);
+  background: couleur(attention-fond);
+  color: couleur(attention-texte);
+  p { margin: 0; font-weight: 700; }
+}
