@@ -1,0 +1,9 @@
+// Mise en page commune aux pages « Publier une recette » et « Modifier ma recette ».
+@use "../../styles/mixins" as *;
+
+.page {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  h1 { margin: 0; }
+}
+
+.intro { max-width: 46rem; margin: 0 0 espace(2); color: couleur(texte-doux); }

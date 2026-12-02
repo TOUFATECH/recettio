@@ -1,0 +1,76 @@
+// Styles de la fiche recette : grande photo en haut (mobile), puis deux colonnes sur ordinateur
+// (photo et présentation à gauche, ingrédients et étapes à droite, qui restent visibles au défilement).
+@use "../../../styles/mixins" as *;
+
+.fiche {
+  @include flex(column, $gap: espace(6), $wrap: nowrap);
+  @include ecran(ordinateur) { flex-direction: row; align-items: flex-start; }
+}
+
+.colonnePrincipale {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  min-width: 0;
+  @include ecran(ordinateur) { flex: 1 1 55%; }
+}
+
+.colonneIngredients {
+  min-width: 0;
+  @include ecran(ordinateur) { flex: 1 1 45%; position: sticky; top: 5rem; }
+}
+
+// Grande photo arrondie, comme la maquette mobile
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: couleur(separateur);
+  box-shadow: var(--ombre);
+  img { object-fit: cover; }
+}
+
+.retour { position: absolute; top: espace(3); left: espace(3); }
+
+.entete {
+  @include flex(row, $align: flex-start, $justify: space-between, $gap: espace(3), $wrap: nowrap);
+}
+
+.titre {
+  @include flex(column, $align: flex-start, $gap: espace(2), $wrap: nowrap);
+  min-width: 0;
+  h1 { margin: 0; font-weight: 900; }
+  p { margin: 0; }
+}
+
+.meta {
+  @include flex(row, $align: center, $gap: espace(2));
+  color: couleur(texte-doux);
+  font-weight: 700;
+}
+
+.origine { font-weight: 700; }
+
+.ia {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  background: couleur(attention-fond);
+  color: couleur(attention-texte);
+  p { margin: 0; }
+}
+
+.description { font-size: 1.1rem; margin: 0; }
+
+.allergenes {
+  padding: espace(3) espace(4);
+  border-radius: var(--rayon-petit);
+  border: 1px solid couleur(separateur);
+  background: couleur(surface);
+  p { margin: 0; }
+  p:first-child { flex-wrap: wrap; }
+  svg { width: 1.2rem; height: 1.2rem; color: couleur(attention-texte); }
+}
+
+.auteur {
+  @include flex(row, $align: flex-start, $gap: espace(3));
+  padding-top: espace(4);
+  border-top: 1px solid couleur(separateur);
+}

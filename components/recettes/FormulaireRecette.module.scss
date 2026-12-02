@@ -1,0 +1,97 @@
+// Styles du formulaire de recette : blocs en tuiles, lignes d'ingrédients et d'étapes empilées sur mobile,
+// côte à côte sur tablette et ordinateur.
+@use "../../styles/mixins" as *;
+
+.formulaire {
+  @include flex(column, $gap: espace(6), $wrap: nowrap);
+  max-width: 56rem;
+}
+
+.bloc {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  padding: espace(4);
+  @include ecran(tablette) { padding: espace(6); }
+
+  legend {
+    padding: 0;
+    margin-bottom: espace(3);
+    font-size: 1.3rem;
+    font-weight: 900;
+  }
+  > p { margin: 0; }
+}
+
+.grille {
+  @include flex(column, $gap: espace(4));
+  @include ecran(tablette) {
+    flex-direction: row;
+    > :global(.champ) { flex: 1 1 calc(50% - #{espace(4)}); }
+  }
+}
+
+.erreur { color: couleur(erreur); font-weight: 700; font-size: 0.95rem; }
+
+// Photo : aperçu et boutons
+.photo {
+  @include flex(column, $gap: espace(4));
+  @include ecran(tablette) { flex-direction: row; align-items: flex-start; flex-wrap: nowrap; }
+}
+
+.apercu {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--rayon-petit);
+  background: couleur(separateur);
+  @include ecran(tablette) { width: 20rem; flex: none; }
+  img { object-fit: cover; }
+}
+
+// Le champ fichier est caché : le focus clavier se voit sur le bouton qui l'entoure
+.choisir:focus-within { outline: 3px solid couleur(focus); outline-offset: 2px; }
+
+.lignes {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ligne {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  padding: espace(4);
+  border: 1px solid couleur(separateur);
+  border-radius: var(--rayon-petit);
+  background: couleur(fond);
+}
+
+.ligneSimple {
+  @include flex(row, $align: flex-start, $gap: espace(2), $wrap: nowrap);
+  > :global(.champ) { flex: 1 1 auto; }
+}
+
+.champsIngredient {
+  @include flex(row, $gap: espace(3));
+  .nom { flex: 1 1 100%; }
+  .court { flex: 1 1 calc(50% - #{espace(3)}); }
+  @include ecran(tablette) {
+    flex-wrap: nowrap;
+    .nom { flex: 2 1 0; }
+    .court { flex: 1 1 0; }
+  }
+}
+
+.outilsLigne {
+  @include flex(row, $align: flex-end, $justify: space-between, $gap: espace(3));
+}
+
+.boutonsLigne {
+  @include flex(row, $align: center, $gap: espace(2), $wrap: nowrap);
+  :global(.bouton-icone):disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.fin { @include flex(column, $gap: espace(4), $wrap: nowrap); }

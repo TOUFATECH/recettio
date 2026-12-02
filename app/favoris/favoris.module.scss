@@ -1,0 +1,13 @@
+// Styles de la page « Mes recettes favorites » : grille de cartes et état vide engageant.
+@use "../../styles/mixins" as *;
+
+.intro { max-width: 46rem; color: couleur(texte-doux); margin-bottom: espace(6); }
+
+.grille {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  > li { display: flex; > * { flex: 1 1 auto; } }
+}
+
+.vide svg { margin-inline: auto; color: couleur(accent); }

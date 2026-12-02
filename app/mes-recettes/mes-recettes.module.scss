@@ -1,0 +1,48 @@
+// Styles de la page « Mes recettes » : liste de tuiles avec vignette, statut et liens.
+@use "../../styles/mixins" as *;
+
+.entete {
+  @include flex(column, $align: flex-start, $gap: espace(4));
+  margin-bottom: espace(6);
+  @include ecran(tablette) { flex-direction: row; align-items: flex-end; justify-content: space-between; flex-wrap: nowrap; }
+  h1 { margin-bottom: espace(2); }
+  p { margin: 0; }
+}
+
+.liste {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recette {
+  @include flex(row, $align: center, $gap: espace(4));
+  padding: espace(4);
+}
+
+.vignette {
+  position: relative;
+  width: 6rem;
+  aspect-ratio: 1;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--rayon-petit);
+  background: couleur(separateur);
+  img { object-fit: cover; }
+  :global(.sans-photo) { padding: espace(2); }
+}
+
+.infos {
+  @include flex(column, $gap: espace(1), $wrap: nowrap);
+  flex: 1 1 14rem;
+  min-width: 0;
+  h2 { margin: 0; font-size: 1.15rem; }
+  p { margin: 0; }
+}
+
+.badges { @include flex(row, $gap: espace(2)); }
+
+.liens { @include flex(row, $align: center, $gap: espace(2)); }
+
+.vide svg { margin-inline: auto; color: couleur(accent); }
