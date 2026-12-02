@@ -1,0 +1,77 @@
+// Styles de la liste du garde-manger et du formulaire d'ajout (page /stock).
+@use "../../styles/mixins" as *;
+
+.liste {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  h2 { margin: 0; }
+}
+
+// Gros bouton d'appel « Que cuisiner avec mon stock ? »
+.boutonCuisiner {
+  min-height: 60px;
+  font-size: 1.1rem;
+}
+
+.produits {
+  list-style: none;
+  margin: espace(4) 0 0;
+  padding: 0;
+  @include flex(column, $gap: espace(2), $wrap: nowrap);
+
+  li {
+    @include flex(row, $align: center, $gap: espace(2));
+    padding: espace(3);
+    border: 1px solid couleur(separateur);
+    border-left: 4px solid couleur(separateur);
+    border-radius: var(--rayon-petit);
+    background: couleur(surface);
+
+    // Produit périmé : liseré et texte rouges
+    &.perime {
+      border-left-color: couleur(erreur);
+      .nom, .date { color: couleur(erreur); }
+    }
+  }
+}
+
+.badgePerime {
+  background: couleur(attention-fond);
+  color: couleur(erreur);
+}
+
+.infos {
+  flex: 1 1 12rem;
+  min-width: 0;
+  @include flex(column, $align: flex-start, $gap: espace(1), $wrap: nowrap);
+}
+
+.nom { font-weight: 800; overflow-wrap: anywhere; }
+.date { font-size: 0.9rem; color: couleur(texte-doux); }
+
+// Petit formulaire de quantité : champ court + unité + bouton
+.quantite {
+  @include flex(row, $align: center, $gap: espace(2), $wrap: nowrap);
+  input {
+    width: 4.5rem;
+    min-height: 44px;
+    padding: espace(2);
+    border: 1.5px solid couleur(bordure);
+    border-radius: var(--rayon-petit);
+    background: couleur(surface);
+    color: couleur(texte);
+    font: inherit;
+    text-align: center;
+  }
+}
+
+.unite { font-weight: 700; color: couleur(texte-doux); }
+
+.ajout {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+}
+
+// Quantité et unité côte à côte
+.deuxChamps {
+  @include flex(row, $gap: espace(3), $wrap: nowrap);
+  > * { flex: 1 1 0; min-width: 0; }
+}

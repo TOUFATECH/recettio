@@ -1,0 +1,97 @@
+// Styles de la liste de courses : tuile nuit « Ta liste » (maquette), cases larges, actions de partage.
+@use "../../styles/mixins" as *;
+
+// Liste à gauche, actions à droite sur ordinateur ; empilées sur mobile
+.grille {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  @include ecran(ordinateur) { flex-direction: row; align-items: flex-start; }
+}
+
+.liste {
+  flex: 1 1 auto;
+  min-width: 0;
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  h2 { margin: 0; color: couleur(nuit-texte); }
+  p { margin: 0; }
+  a { color: couleur(nuit-texte); }
+}
+
+.compteur { font-size: 1rem; font-weight: 700; opacity: 0.85; margin-left: auto; }
+
+.produits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include flex(column, $gap: espace(2), $wrap: nowrap);
+
+  li {
+    @include flex(row, $align: center, $gap: espace(2));
+    padding: espace(1) espace(2) espace(1) espace(3);
+    border: 1px solid couleur(bordure);
+    border-radius: var(--rayon-petit);
+  }
+}
+
+// Toute la ligne est cliquable : cible confortable (≥ 44 px)
+.case {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 48px;
+  @include flex(row, $align: center, $gap: espace(3), $wrap: nowrap);
+  font-weight: 700;
+  cursor: pointer;
+  input { width: 1.4rem; height: 1.4rem; flex: none; accent-color: var(--couleur-mangue); cursor: pointer; }
+  span { overflow-wrap: anywhere; }
+}
+
+// Produit coché : barré et atténué
+.coche .case span { text-decoration: line-through; opacity: 0.75; }
+
+.recette {
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.supprimer { flex: none; }
+
+// Produits cochés repliés en bas de la liste
+.panier {
+  border-top: 1px solid couleur(bordure);
+  padding-top: espace(3);
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  &[open] summary { margin-bottom: espace(3); }
+}
+
+.actionsCoches {
+  @include flex(row, $gap: espace(2));
+  margin-top: espace(3);
+}
+
+.cote {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  @include ecran(ordinateur) { flex: 0 0 24rem; }
+  h2 { margin-bottom: espace(1); }
+}
+
+.partage {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+}
+
+.ajout {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  margin-top: espace(3);
+}
+
+.deuxChamps {
+  @include flex(row, $gap: espace(3), $wrap: nowrap);
+  > * { flex: 1 1 0; min-width: 0; }
+}

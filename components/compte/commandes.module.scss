@@ -1,0 +1,46 @@
+// Styles du formulaire de commande (lignes modifiables, mode de réception) et du bouton d'annulation.
+@use "../../styles/mixins" as *;
+
+.formulaire {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  section { @include flex(column, $gap: espace(4), $wrap: nowrap); }
+  h2, p { margin: 0; }
+}
+
+// Une ligne de produit : nom pleine largeur sur mobile, puis quantité, unité et suppression
+.lignes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+
+  li {
+    @include flex(row, $align: flex-end, $gap: espace(2));
+    padding-bottom: espace(3);
+    border-bottom: 1px solid couleur(separateur);
+    > .champ:first-child { flex: 1 1 100%; @include ecran(tablette) { flex-basis: 12rem; } }
+  }
+}
+
+// Champs courts (quantité, unité)
+.court {
+  flex: 1 1 5rem;
+  @include ecran(tablette) { flex: 0 0 7rem; }
+}
+
+.groupe {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  @include flex(column, $gap: espace(1), $wrap: nowrap);
+}
+
+.annulation {
+  @include flex(column, $align: flex-start, $gap: espace(3), $wrap: nowrap);
+}
+
+.confirmation {
+  @include flex(row, $align: center, $gap: espace(3));
+  p { margin: 0; font-weight: 700; flex-basis: 100%; }
+}

@@ -1,0 +1,105 @@
+// Styles des pages de commandes : historique, nouvelle commande et suivi (frise des statuts).
+@use "../../styles/mixins" as *;
+
+.page {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  > p { margin: 0; }
+  header h1 { margin-bottom: espace(2); }
+  header p { margin: 0; }
+}
+
+// Encadré « service en test »
+.encadre {
+  @include flex(row, $align: flex-start, $gap: espace(3), $wrap: nowrap);
+  margin: 0;
+  padding: espace(4);
+  svg { flex: none; width: 1.5rem; height: 1.5rem; }
+}
+
+.historique {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include rangee(2, 3, espace(3));
+
+  a {
+    @include flex(column, $align: flex-start, $gap: espace(2), $wrap: nowrap);
+    height: 100%;
+    padding: espace(4);
+    color: couleur(texte);
+    text-decoration: none;
+    transition: transform var(--transition);
+    &:hover { color: couleur(texte); transform: translateY(-2px); }
+  }
+}
+
+.numero { font-weight: 900; font-size: 1.1rem; }
+
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: espace(2);
+  min-height: 44px;
+  font-weight: 700;
+}
+
+// Frise du suivi : verticale sur mobile, horizontale dès la tablette
+.frise {
+  list-style: none;
+  margin: 0 0 espace(4);
+  padding: 0;
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  @include ecran(tablette) { flex-direction: row; }
+
+  li {
+    flex: 1 1 0;
+    @include flex(row, $align: center, $gap: espace(2), $wrap: nowrap);
+    color: couleur(texte-doux);
+    font-weight: 700;
+    @include ecran(tablette) { flex-direction: column; text-align: center; }
+
+    // Étapes passées (pastille verte) et étape en cours (pastille lagon)
+    &.faite {
+      color: couleur(texte);
+      .pastille { background: couleur(succes-fond); color: couleur(succes); border-color: couleur(succes); }
+    }
+    &.actuelle {
+      color: couleur(texte);
+      .pastille { background: couleur(accent); color: couleur(accent-texte); border-color: transparent; }
+    }
+  }
+}
+
+.pastille {
+  @include flex(row, $align: center, $justify: center, $gap: 0, $wrap: nowrap);
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid couleur(bordure);
+  background: couleur(surface);
+  font-weight: 900;
+}
+
+.details {
+  @include rangee(2, 2, espace(4));
+  h2 { margin-bottom: espace(3); }
+}
+
+.produitsCommande {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    @include flex(row, $justify: space-between, $gap: espace(3));
+    padding: espace(2) 0;
+    border-bottom: 1px solid couleur(separateur);
+    &:last-child { border-bottom: 0; }
+  }
+}
+
+.infos {
+  margin: 0;
+  dt { font-weight: 800; margin-top: espace(3); &:first-child { margin-top: 0; } }
+  dd { margin: 0; overflow-wrap: anywhere; }
+}

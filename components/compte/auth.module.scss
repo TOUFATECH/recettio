@@ -1,0 +1,44 @@
+// Styles des pages de compte (connexion, inscription, mot de passe) : une tuile centrée, formulaire en colonne.
+@use "../../styles/mixins" as *;
+
+// Cadre de la page : tuile étroite et centrée, pleine largeur sur mobile
+.cadre {
+  max-width: 34rem;
+  margin-inline: auto;
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  h1 { margin: 0; }
+  > p { margin: 0; }
+}
+
+.formulaire {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+}
+
+// Champ mot de passe + bouton « Afficher » sur la même ligne
+.motDePasse {
+  @include flex(row, $align: stretch, $gap: espace(2), $wrap: nowrap);
+  input { flex: 1 1 auto; min-width: 0; }
+  button { flex: none; }
+}
+
+// Case des CGU : le texte peut passer sur plusieurs lignes
+.caseLongue {
+  align-items: flex-start;
+  input { margin-top: espace(1); flex: none; }
+}
+
+.conseils {
+  margin: 0;
+  padding-left: espace(4);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: couleur(texte-doux);
+}
+
+// Liens secondaires sous le formulaire (mot de passe oublié, créer un compte)
+.liens {
+  @include flex(row, $justify: space-between, $gap: espace(3));
+  a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+}
+
+.separateur { border: 0; border-top: 1px solid couleur(separateur); margin: 0; width: 100%; }

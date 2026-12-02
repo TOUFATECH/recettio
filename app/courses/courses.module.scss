@@ -1,0 +1,8 @@
+// Mise en page de la page « Ma liste de courses ».
+@use "../../styles/mixins" as *;
+
+.page {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  header p { margin: 0; max-width: 46rem; }
+  h1 { margin-bottom: espace(2); }
+}

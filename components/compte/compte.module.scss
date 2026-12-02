@@ -1,0 +1,30 @@
+// Styles des formulaires de l'espace « Mon compte » (préférences, suppression du compte).
+@use "../../styles/mixins" as *;
+
+.formulaire {
+  @include flex(column, $align: flex-start, $gap: espace(4), $wrap: nowrap);
+  > .champ { width: 100%; max-width: 30rem; }
+  p { margin: 0; }
+}
+
+// Groupe de choix (régimes, allergies, langue) sans le cadre gris par défaut
+.groupe {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  @include flex(column, $gap: espace(2), $wrap: nowrap);
+  legend { font-weight: 800; font-size: 1.05rem; padding: 0; margin-bottom: espace(1); }
+}
+
+// Cases à cocher en colonnes : 1 sur mobile, 2 sur tablette, 3 sur ordinateur
+.cases {
+  @include rangee(2, 3, espace(1));
+}
+
+.caseLongue {
+  align-items: flex-start;
+  max-width: 44rem;
+  input { margin-top: espace(1); flex: none; }
+}

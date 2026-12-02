@@ -1,0 +1,28 @@
+// Styles communs des pages légales (mentions légales, confidentialité, CGU) : texte lisible, largeur limitée.
+@use "../../styles/mixins" as *;
+
+.page {
+  max-width: 48rem;
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  h1 { margin: 0; }
+  > p { margin: 0; }
+}
+
+.section {
+  h2 { margin-bottom: espace(3); }
+  h3 { margin: espace(4) 0 espace(2); }
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 espace(4); padding-left: espace(6); @include flex(column, $gap: espace(1), $wrap: nowrap); }
+}
+
+// Champ à compléter avant la mise en ligne : bien visible
+.aCompleter {
+  display: inline;
+  padding: 0 espace(1);
+  border-radius: var(--rayon-petit);
+  background: couleur(attention-fond);
+  color: couleur(attention-texte);
+  font-weight: 800;
+}
+
+.maj { color: couleur(texte-doux); font-size: 0.9rem; }
