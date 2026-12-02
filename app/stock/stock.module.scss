@@ -1,0 +1,28 @@
+// Mise en page de la page « Mon stock » : liste à gauche, ajout à droite sur ordinateur (empilés sur mobile).
+@use "../../styles/mixins" as *;
+
+.page {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+}
+
+.entete {
+  h1 { margin-bottom: espace(2); }
+  p { margin: 0; max-width: 46rem; }
+}
+
+.grille {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  @include ecran(ordinateur) { flex-direction: row; align-items: flex-start; }
+}
+
+.principal {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cote {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  @include ecran(ordinateur) { flex: 0 0 24rem; }
+  h2 { margin-bottom: espace(3); }
+  p { margin-bottom: espace(3); }
+}

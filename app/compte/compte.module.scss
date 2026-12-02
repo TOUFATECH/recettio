@@ -1,0 +1,54 @@
+// Styles de la page « Mon compte » : en-tête lagon, raccourcis en tuiles, sections empilées.
+@use "../../styles/mixins" as *;
+
+.page {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  h2 { margin-bottom: espace(4); }
+}
+
+.entete {
+  h1 { color: couleur(accent-texte); margin-bottom: espace(2); }
+  p { margin: 0; }
+}
+
+// Raccourcis : 2 par ligne sur mobile, 5 sur ordinateur
+.raccourcis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: espace(3);
+  @include ecran(tablette) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @include ecran(ordinateur) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+  a {
+    @include flex(column, $align: center, $justify: center, $gap: espace(2), $wrap: nowrap);
+    min-height: 6rem;
+    padding: espace(4);
+    color: couleur(texte);
+    text-decoration: none;
+    font-weight: 800;
+    text-align: center;
+    transition: transform var(--transition);
+    svg { color: couleur(accent); }
+    &:hover { color: couleur(texte); transform: translateY(-2px); }
+  }
+}
+
+// Bloc dépliable « Changer de mot de passe »
+.depliant {
+  margin-bottom: espace(4);
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 800;
+    cursor: pointer;
+    color: couleur(lien);
+  }
+  &[open] summary { margin-bottom: espace(3); }
+}
+
+// Zone de suppression : bordure corail pour signaler l'action irréversible
+.danger {
+  border: 2px solid couleur(corail);
+  p:last-child { margin: espace(4) 0 0; }
+}
