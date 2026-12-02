@@ -6,6 +6,7 @@ const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT
 
 const nextConfig: NextConfig = {
   poweredByHeader: false, // en-tête inutile en moins
+  output: "standalone", // serveur Node autonome et léger, pour l'image Docker du VPS
   images: {
     formats: ["image/avif", "image/webp"], // images servies au format le plus léger accepté
     // Photos des recettes créées par les membres : stockées dans notre propre Supabase (sous-domaine toufatech)

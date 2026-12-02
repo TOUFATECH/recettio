@@ -1,0 +1,10 @@
+# Fichiers exclus de l'image Docker (inutiles ou secrets)
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+deploy
+supabase

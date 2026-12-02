@@ -1,0 +1,26 @@
+# Site Recettio sur le VPS : un seul conteneur Next.js (recettio-web), sans port ouvert.
+# Joignable seulement par le tunnel Cloudflare « recettio-vm », sur le réseau du Supabase de Recettio.
+# Lancé par deploy/deployer.sh avec --env-file /opt/recettio/site.env (variables de construction).
+name: recettio
+services:
+  web:
+    container_name: recettio-web
+    build:
+      context: ..
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+    image: recettio-web:latest
+    restart: unless-stopped
+    env_file:
+      - path: /opt/recettio/site.env
+      # Clé de l'IA (facultative) : écrite par deployer.sh depuis la variable ANTHROPIC_API_KEY du projet
+      - path: /opt/recettio/ia.env
+        required: false
+    mem_limit: 768m
+    networks: [rc]
+networks:
+  rc:
+    external: true
+    name: recettio-supabase_default
