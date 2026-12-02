@@ -1,0 +1,84 @@
+// Styles de la page « Plats possibles avec mes produits » : résumé, produits reconnus, sections de cartes et bloc IA.
+@use "../../styles/mixins" as *;
+
+.entete {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  margin-bottom: espace(6);
+  h1, p { margin: 0; }
+}
+
+.resume {
+  max-width: 48rem;
+  font-size: 1.05rem;
+  color: couleur(texte-doux);
+  strong { color: couleur(texte); }
+}
+
+.actions {
+  @include flex(row, $align: center, $gap: espace(3));
+}
+
+.filtres {
+  @include flex(row, $align: center, $gap: espace(2));
+  margin: 0;
+  font-weight: 700;
+  color: couleur(texte-doux);
+}
+
+.petitTitre {
+  font-size: 1.15rem;
+  margin-bottom: espace(3);
+}
+
+.recap {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  margin-bottom: espace(6);
+  padding: espace(4);
+  h2, p { margin: 0; }
+  @include ecran(tablette) { padding: espace(6); }
+}
+
+.produit { min-height: 2rem; }
+
+.nonReconnus {
+  @include flex(row, $align: flex-start, $gap: espace(2), $wrap: nowrap);
+  svg { flex: none; margin-top: 0.2rem; color: couleur(attention-texte); }
+}
+
+.section {
+  margin-bottom: espace(8);
+}
+
+.conseils {
+  margin-bottom: espace(6);
+  ul {
+    @include flex(column, $gap: espace(2), $wrap: nowrap);
+    margin: 0;
+    padding-left: espace(6);
+  }
+}
+
+// Bloc « Crée-la avec l'IA » (tuile mangue)
+.ia {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  max-width: 52rem;
+  h2, p { margin: 0; }
+}
+
+.generation {
+  @include flex(column, $align: flex-start, $gap: espace(3), $wrap: nowrap);
+  @include ecran(tablette) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+}
+
+.portions {
+  input { max-width: 8rem; }
+}
+
+.etatGeneration {
+  flex: 1 1 100%;
+  p { margin: 0; }
+}
