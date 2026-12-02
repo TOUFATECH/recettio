@@ -512,3 +512,8 @@ create policy "photos recettes : ajout dans son dossier" on storage.objects for 
 drop policy if exists "photos recettes : suppression dans son dossier" on storage.objects;
 create policy "photos recettes : suppression dans son dossier" on storage.objects for delete to authenticated
   using (bucket_id = 'recettes' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- Lecture de ses propres fichiers : nécessaire au Storage pour supprimer une photo (remove) de son dossier.
+drop policy if exists "photos recettes : lecture dans son dossier" on storage.objects;
+create policy "photos recettes : lecture dans son dossier" on storage.objects for select to authenticated
+  using (bucket_id = 'recettes' and (storage.foldername(name))[1] = (select auth.uid())::text);
