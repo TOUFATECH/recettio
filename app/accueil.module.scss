@@ -1,0 +1,69 @@
+// Styles de la page d'accueil : grille « bento » de la maquette validée (tuiles de tailles différentes).
+@use "../styles/mixins" as *;
+
+// Grille : 1 colonne sur mobile, 2 sur tablette, 4 sur ordinateur
+.bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: espace(4);
+  @include ecran(tablette) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include ecran(ordinateur) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.large { @include ecran(tablette) { grid-column: span 2; } }
+
+// Tuile principale : accroche et les trois portes d'entrée
+.hero {
+  @include flex(column, $gap: espace(4), $wrap: nowrap);
+  h1 { margin: 0; color: couleur(accent-texte); }
+  em { font-style: normal; color: couleur(mangue); display: block; }
+}
+
+.motCle { display: block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: espace(3); }
+
+.entrees {
+  @include flex(column, $gap: espace(3));
+  @include ecran(tablette) { flex-direction: row; }
+  > div { flex: 1 1 0; @include flex(column, $gap: espace(2), $wrap: nowrap); }
+  a { width: 100%; }
+  small { color: couleur(accent-texte); text-align: center; font-size: 0.85rem; opacity: 0.92; }
+}
+
+// Tuile photo (marché, plat) : l'image remplit la tuile
+.photo {
+  position: relative; min-height: 18rem;
+  img { object-fit: cover; }
+}
+
+.legende {
+  position: absolute; left: espace(3); bottom: espace(3);
+  @include flex(row, $align: center, $gap: espace(2), $wrap: nowrap);
+  padding: espace(2) espace(3); border-radius: 999px;
+  background: couleur(surface); color: couleur(texte); font-weight: 800; font-size: 0.9rem;
+}
+
+.mayotte {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  h2 { margin: 0; }
+  .visuelRond { position: relative; aspect-ratio: 16 / 10; border-radius: var(--rayon); overflow: hidden; margin-top: auto; img { object-fit: cover; } }
+}
+
+.liste {
+  @include flex(column, $gap: espace(3), $wrap: nowrap);
+  h2 { margin: 0; color: couleur(nuit-texte); }
+  ul { list-style: none; margin: 0; padding: 0; @include flex(column, $gap: espace(2), $wrap: nowrap); }
+  li { padding: espace(3); border: 1px solid couleur(bordure); border-radius: var(--rayon-petit); }
+}
+
+.etapes {
+  margin-top: espace(8);
+  ol { list-style: none; margin: 0; padding: 0; @include rangee(3, 3); }
+  li { @include flex(column, $gap: espace(2), $wrap: nowrap); }
+  .numero {
+    @include flex(row, $align: center, $justify: center, $gap: 0);
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: couleur(accent); color: couleur(accent-texte); font-weight: 900;
+  }
+}
+
+.idees { margin-top: espace(8); }

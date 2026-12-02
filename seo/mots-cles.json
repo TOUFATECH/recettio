@@ -1,0 +1,160 @@
+{
+  "site": "recettio",
+  "marque": "Recettio",
+  "langue": "fr",
+  "zone": "Mayotte",
+  "urlProduction": "https://recettio.toufatech.com",
+  "principaux": ["recette avec ce que j'ai", "que cuisiner avec mon frigo", "recettes de Mayotte"],
+  "pages": {
+    "/": {
+      "motCle": "recette avec ce que j'ai",
+      "secondaires": ["que cuisiner avec mon frigo", "idée repas avec mes ingrédients", "recettes de Mayotte"],
+      "titre": "Recette avec ce que j'ai : photo du frigo | Recettio",
+      "description": "Recette avec ce que j'ai : prends tes produits en photo, Recettio te propose les plats possibles et la liste de courses. Recettes de Mayotte et du monde.",
+      "index": true
+    },
+    "/cuisiner": {
+      "motCle": "que cuisiner avec mon frigo",
+      "secondaires": ["photo du frigo recette", "recette à partir d'ingrédients", "je veux faire un gâteau sans œufs"],
+      "titre": "Que cuisiner avec mon frigo ? Photo ou liste | Recettio",
+      "description": "Que cuisiner avec mon frigo ? Une photo, une liste ou une envie suffit : l'IA reconnaît tes produits et trouve les plats faisables tout de suite.",
+      "index": true
+    },
+    "/resultats": {
+      "motCle": "plats possibles avec mes produits",
+      "secondaires": [],
+      "titre": "Plats possibles avec mes produits | Recettio",
+      "description": "Plats possibles avec mes produits : les recettes faisables sans rien acheter d'abord, puis celles où il manque un ou deux produits.",
+      "index": false
+    },
+    "/recettes": {
+      "motCle": "recettes du monde et de Mayotte",
+      "secondaires": ["recettes faciles", "recette sans gluten", "plat végétarien", "cuisine mahoraise"],
+      "titre": "Recettes du monde et de Mayotte, faciles | Recettio",
+      "description": "Recettes du monde et de Mayotte : cherche par plat, ingrédient, temps ou régime (sans gluten, végétarien, sans porc) et cuisine pas à pas.",
+      "index": true
+    },
+    "/recettes/nouvelle": {
+      "motCle": "publier une recette",
+      "secondaires": [],
+      "titre": "Publier une recette sur Recettio | Recettio",
+      "description": "Publier une recette sur Recettio : photo, ingrédients et étapes. Les régimes et allergènes sont calculés automatiquement à partir des ingrédients.",
+      "index": false
+    },
+    "/mes-recettes": {
+      "motCle": "mes recettes publiées",
+      "secondaires": [],
+      "titre": "Mes recettes publiées et privées | Recettio",
+      "description": "Mes recettes publiées et privées : retrouve les recettes que tu as créées ou générées avec l'IA, publie-les ou supprime-les.",
+      "index": false
+    },
+    "/favoris": {
+      "motCle": "mes recettes favorites",
+      "secondaires": [],
+      "titre": "Mes recettes favorites | Recettio",
+      "description": "Mes recettes favorites : toutes les recettes que tu as mises de côté, prêtes à cuisiner ou à ajouter à ta liste de courses.",
+      "index": false
+    },
+    "/stock": {
+      "motCle": "gérer son garde-manger",
+      "secondaires": ["date de péremption", "anti-gaspi"],
+      "titre": "Mon stock : gérer son garde-manger | Recettio",
+      "description": "Gérer son garde-manger avec Recettio : ajoute tes produits par photo ou à la main, surveille les dates de péremption et cuisine ce qui reste.",
+      "index": false
+    },
+    "/courses": {
+      "motCle": "liste de courses",
+      "secondaires": ["liste de courses WhatsApp", "commander ses courses"],
+      "titre": "Ma liste de courses pour mes recettes | Recettio",
+      "description": "Ma liste de courses Recettio : les produits à acheter pour tes recettes, regroupés, à cocher en magasin, à partager sur WhatsApp ou à commander.",
+      "index": false
+    },
+    "/commandes": {
+      "motCle": "mes commandes de courses",
+      "secondaires": [],
+      "titre": "Mes commandes de courses | Recettio",
+      "description": "Mes commandes de courses : suis l'état de chaque commande envoyée depuis ta liste Recettio, en retrait ou en livraison.",
+      "index": false
+    },
+    "/commandes/nouvelle": {
+      "motCle": "commander ses courses",
+      "secondaires": [],
+      "titre": "Commander ses courses en retrait ou livraison | Recettio",
+      "description": "Commander ses courses depuis sa liste Recettio : choisis le retrait en magasin ou la livraison, le créneau, et envoie ta commande.",
+      "index": false
+    },
+    "/compte": {
+      "motCle": "mon compte Recettio",
+      "secondaires": [],
+      "titre": "Mon compte Recettio : profil et régimes | Recettio",
+      "description": "Mon compte Recettio : pseudo, régimes alimentaires, allergies à exclure des recettes, déconnexion et suppression du compte.",
+      "index": false
+    },
+    "/connexion": {
+      "motCle": "connexion Recettio",
+      "secondaires": [],
+      "titre": "Connexion à Recettio, ton espace cuisine | Recettio",
+      "description": "Connexion à Recettio : retrouve ton stock, ta liste de courses, tes commandes et tes recettes favorites sur mobile et ordinateur.",
+      "index": true
+    },
+    "/inscription": {
+      "motCle": "créer un compte Recettio",
+      "secondaires": [],
+      "titre": "Créer un compte Recettio gratuitement | Recettio",
+      "description": "Créer un compte Recettio gratuitement : enregistre tes recettes favorites, ton stock et ta liste de courses, et publie tes propres recettes.",
+      "index": true
+    },
+    "/mot-de-passe-oublie": {
+      "motCle": "mot de passe oublié",
+      "secondaires": [],
+      "titre": "Mot de passe oublié : recevoir un lien | Recettio",
+      "description": "Mot de passe oublié sur Recettio : saisis ton adresse e-mail pour recevoir un lien et choisir un nouveau mot de passe.",
+      "index": false
+    },
+    "/nouveau-mot-de-passe": {
+      "motCle": "nouveau mot de passe",
+      "secondaires": [],
+      "titre": "Choisir un nouveau mot de passe | Recettio",
+      "description": "Choisir un nouveau mot de passe pour ton compte Recettio, depuis le lien reçu par e-mail. Le lien ne sert qu'une seule fois.",
+      "index": false
+    },
+    "/mentions-legales": {
+      "motCle": "mentions légales Recettio",
+      "secondaires": [],
+      "titre": "Mentions légales de Recettio | Recettio",
+      "description": "Mentions légales de Recettio : éditeur TOUFATECH à Mayotte, hébergement, propriété intellectuelle et contact.",
+      "index": true
+    },
+    "/confidentialite": {
+      "motCle": "politique de confidentialité",
+      "secondaires": ["RGPD", "données personnelles"],
+      "titre": "Politique de confidentialité et RGPD | Recettio",
+      "description": "Politique de confidentialité de Recettio : données collectées, photos analysées puis supprimées, durée de conservation et vos droits RGPD.",
+      "index": true
+    },
+    "/cgu": {
+      "motCle": "conditions d'utilisation Recettio",
+      "secondaires": [],
+      "titre": "Conditions générales d'utilisation | Recettio",
+      "description": "Conditions générales d'utilisation de Recettio : compte, publication de recettes, intelligence artificielle, commandes et responsabilités.",
+      "index": true
+    }
+  },
+  "medias": {
+    "public/marque/recettio-panier-marche-mayotte.webp": {
+      "titre": "Panier du marché de Mamoudzou reconnu par Recettio",
+      "description": "Panier de bananes vertes, manioc, noix de coco, thon frais, tomates et piments, chaque produit reconnu par l'IA de Recettio.",
+      "alt": "Panier du marché avec bananes vertes, manioc, coco, thon, tomates et piments, chaque produit étiqueté"
+    },
+    "public/marque/recettio-produits-reconnus-photo.webp": {
+      "titre": "Produits reconnus sur une photo",
+      "description": "Exemple de photo analysée : chaque produit du panier porte une étiquette avec son nom.",
+      "alt": "Photo d'un panier où chaque produit porte une étiquette : manioc, thon frais, tomates, citron vert, piment"
+    },
+    "public/marque/recettio-ingredients-reconnus.webp": {
+      "titre": "Ingrédients du frigo reconnus",
+      "description": "Tomates, poulet, œufs et poivron reconnus sur une photo de produits posés sur une planche.",
+      "alt": "Tomates, poulet, œufs et poivron sur une planche, avec leur nom affiché"
+    }
+  }
+}

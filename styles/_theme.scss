@@ -1,0 +1,41 @@
+// ==========================================================================
+// Thème : génère les variables CSS --couleur-* à partir de _palette.scss.
+// Les variables CSS permettent de basculer clair/sombre dans le navigateur
+// (attribut data-theme sur <html>) sans recompiler. Ne pas écrire de couleur ici.
+// ==========================================================================
+@use "palette";
+
+// Écrit une variable CSS --couleur-<nom> pour chaque couleur de la palette reçue.
+@mixin variables-couleurs($palette) {
+  @each $nom, $valeur in $palette {
+    --couleur-#{$nom}: #{$valeur};
+  }
+}
+
+:root {
+  color-scheme: light;
+  @include variables-couleurs(palette.$clair);
+  --ombre: #{palette.$ombre-clair};
+
+  // Typographie : Nunito (police arrondie de la maquette), servie par le site (next/font/local)
+  --police-texte: var(--police-nunito), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-titre: var(--police-texte);
+  --taille-texte: 1rem;
+  --espace-1: 0.25rem;
+  --espace-2: 0.5rem;
+  --espace-3: 0.75rem;
+  --espace-4: 1rem;
+  --espace-6: 1.5rem;
+  --espace-8: 2rem;
+  --rayon: 1rem;          // tuiles arrondies de la maquette
+  --rayon-petit: 0.75rem; // boutons, champs
+  --largeur-max: 80rem;
+  --transition: 0.2s ease;
+  --hauteur-barre-onglets: 4.25rem; // barre du bas sur mobile
+}
+
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+  @include variables-couleurs(palette.$sombre);
+  --ombre: #{palette.$ombre-sombre};
+}

@@ -1,0 +1,65 @@
+// ==========================================================================
+// Outils Sass (aucun CSS produit) — à importer dans chaque fichier .scss :
+//   @use "../styles/mixins" as *;   (adapter le chemin)
+// ==========================================================================
+@use "sass:map";
+@use "palette";
+
+// Points de rupture (mobile d'abord)
+$points-de-rupture: (
+  "tablette": 40em,   // 640 px
+  "ordinateur": 64em, // 1024 px
+);
+
+// @include ecran(tablette) { … }  →  @media (min-width: 40em) { … }
+@mixin ecran($nom) {
+  @if not map.has-key($points-de-rupture, $nom) {
+    @error "Point de rupture inconnu « #{$nom} ». Disponibles : #{map.keys($points-de-rupture)}.";
+  }
+  @media (min-width: map.get($points-de-rupture, $nom)) {
+    @content;
+  }
+}
+
+// couleur(texte)  →  var(--couleur-texte), vérifiée à la compilation
+@function couleur($nom) {
+  @if not map.has-key(palette.$clair, "#{$nom}") {
+    @error "Couleur inconnue « #{$nom} ». Ajoutez-la dans _palette.scss (clair et sombre).";
+  }
+  @return var(--couleur-#{$nom});
+}
+
+// espace(4)  →  var(--espace-4)
+@function espace($n) {
+  @return var(--espace-#{$n});
+}
+
+// Conteneur flex : @include flex(column, $gap: espace(3));
+@mixin flex($direction: row, $align: stretch, $justify: flex-start, $gap: espace(3), $wrap: wrap) {
+  display: flex;
+  flex-direction: $direction;
+  flex-wrap: $wrap;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+// Grille de cartes en flexbox : 1 colonne (mobile) → $tablette → $ordinateur
+@mixin rangee($tablette: 2, $ordinateur: 3, $gap: espace(4)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap;
+
+  > * {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  @include ecran(tablette) {
+    > * { flex-basis: calc((100% - #{$tablette - 1} * #{$gap}) / #{$tablette}); }
+  }
+
+  @include ecran(ordinateur) {
+    > * { flex-basis: calc((100% - #{$ordinateur - 1} * #{$gap}) / #{$ordinateur}); }
+  }
+}

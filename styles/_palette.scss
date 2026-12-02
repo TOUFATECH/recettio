@@ -1,0 +1,78 @@
+// ==========================================================================
+// Palette de Recettio — SEUL fichier où figurent les couleurs.
+// Identité « bento tropical » validée sur maquette : sable, lagon, mangue, corail.
+// Pour changer une couleur : modifier sa valeur ici (thème clair et/ou sombre).
+// Une nouvelle couleur s'ajoute dans LES DEUX palettes (sinon erreur de compilation)
+// et dans COULEURS de styles/theme.ts.
+// Contrastes vérifiés WCAG AA (texte ≥ 4,5:1) : chaque « -texte » est lisible sur sa couleur de fond.
+// Ce fichier ne produit aucun CSS : il est lu par _theme.scss et _mixins.scss.
+// ==========================================================================
+@use "sass:map";
+
+// Thème clair (fond sable)
+$clair: (
+  "fond": #f7f3ea,
+  "surface": #ffffff,
+  "texte": #1b2b2c,
+  "texte-doux": #4e5b5c,
+  "bordure": #7a8686,
+  "separateur": #e6dfd0,
+  "accent": #0e6e73,          // lagon : boutons principaux, titres de marque
+  "accent-texte": #ffffff,
+  "lien": #0b5c60,
+  "lien-survol": #083f42,
+  "focus": #b4530a,
+  "succes": #1d6b37,
+  "succes-fond": #ddf0e2,     // badge « 100 % avec tes produits »
+  "erreur": #b42318,
+  "mangue": #f5a623,          // tuile « Saveurs de Mayotte », bouton « Je veux faire… »
+  "mangue-texte": #1b2b2c,
+  "corail": #f07a5f,          // bouton « Photo »
+  "corail-texte": #1b1310,
+  "nuit": #12393b,            // tuile sombre « Ta liste »
+  "nuit-texte": #f7f3ea,
+  "attention-fond": #fdecc8,  // badge « Il manque 2 produits »
+  "attention-texte": #6b4100,
+);
+
+// Thème sombre (fond lagon nuit)
+$sombre: (
+  "fond": #0f1a1b,
+  "surface": #172628,
+  "texte": #f1ece1,
+  "texte-doux": #b5c0bf,
+  "bordure": #7e8c8c,
+  "separateur": #26393a,
+  "accent": #3fb6bc,
+  "accent-texte": #0f1a1b,
+  "lien": #7fd3d7,
+  "lien-survol": #b4e8ea,
+  "focus": #fbbf24,
+  "succes": #6fd08c,
+  "succes-fond": #173a24,
+  "erreur": #f87171,
+  "mangue": #f5a623,
+  "mangue-texte": #1b2b2c,
+  "corail": #f07a5f,
+  "corail-texte": #1b1310,
+  "nuit": #0a2526,
+  "nuit-texte": #f1ece1,
+  "attention-fond": #3d2a05,
+  "attention-texte": #fbd38d,
+);
+
+// Ombres (dépendent du thème)
+$ombre-clair: 0 2px 10px rgb(27 43 44 / 0.08);
+$ombre-sombre: 0 2px 10px rgb(0 0 0 / 0.55);
+
+// Cohérence : les deux palettes doivent avoir exactement les mêmes couleurs
+@each $nom, $valeur in $clair {
+  @if not map.has-key($sombre, $nom) {
+    @error "Couleur « #{$nom} » définie dans $clair mais absente de $sombre (_palette.scss).";
+  }
+}
+@each $nom, $valeur in $sombre {
+  @if not map.has-key($clair, $nom) {
+    @error "Couleur « #{$nom} » définie dans $sombre mais absente de $clair (_palette.scss).";
+  }
+}
