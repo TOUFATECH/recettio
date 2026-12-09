@@ -27,7 +27,7 @@ export function iaDisponible(): boolean {
   return Boolean(process.env.ANTHROPIC_API_KEY?.trim());
 }
 
-/** Modèle de langage configuré (variable AI_MODELE, sinon Claude Sonnet). */
+/** Modèle de langage configuré (variable AI_MODELE, sinon le modèle par défaut ci-dessous). */
 function modele() {
   const anthropic = createAnthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   return anthropic(process.env.AI_MODELE ?? "claude-sonnet-5-5");
